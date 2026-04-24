@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Portofolio | Profil</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'DM Serif Text', serif; 
+            background-image: url("https://i.pinimg.com/webp/736x/15/fb/75/15fb75c769ed7e81026f46c12c716880.webp");
+            background-attachment: fixed;
+            background-position: center;
+            background-size: 100% 110%; /* Sama dengan beranda */
+            background-repeat: no-repeat; 
+            background-color: #f0f4f8;
+        }
+
+        /* HEADER & NAME STYLING */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-bottom: 5px solid #08519c;
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-title {
+            font-family: Arial, sans-serif; 
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            color: #08519c;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .name-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-name {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 5rem;
+            margin: 0;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #08519c, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1.5px white;
+            filter: drop-shadow(4px 4px 3px #888888);
+        }
+
+        .side-icon {
+            width: 65px; height: 65px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2.5px solid #08519c;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .sub-header {
+            font-family: Arial, sans-serif;
+            color: #08519c; 
+            font-size: 1rem;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* NAVIGATION PILL */
+        nav {
+            text-align: center;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            margin: 0 auto 40px auto;
+            width: fit-content;
+            background-color: #08519c;
+            padding: 10px 35px;
+            border-radius: 50px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+
+        nav a:hover { transform: scale(1.2); color: #add8e6; }
+
+        /* CONTENT LAYOUT */
+        .container {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        /* FOTO PROFIL */
+        .profile-photo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-photo img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .profile-photo p {
+            margin-top: 15px;
+            color: #08519c;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+
+        /* ACCORDION CARDS */
+        .text-card {
+            background: rgba(255, 255, 255, 0.75); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .text-card h2 {
+            color: #08519c; 
+            font-size: 1.5rem;
+            margin: 0;
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .text-card h2::after {
+            content: '♥';
+            font-size: 1.5rem;
+            color: #08519c;
+            transition: all 0.4s ease;
+        }
+
+        .text-card.active h2::after {
+            color: #add8e6; /* Biru muda saat terbuka */
+            transform: scale(1.3);
+        }
+
+        .card-content {
+            max-height: 0;
+            padding: 0 25px;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .text-card.active .card-content {
+            max-height: 800px; 
+            padding: 15px 25px 25px 25px;
+        }
+
+        .card-content p {
+            color: #000;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        footer {
+            background-color: #08519c;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .header-name { font-size: 2.5rem; }
+            .side-icon { width: 45px; height: 45px; }
+            .profile-photo img { width: 180px; height: 180px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <span class="header-title">Portofolio</span>
+    <div class="name-container">
+        <img src="icon1.png" class="side-icon" alt="icon1">
+        <img src="icon2.png" class="side-icon" alt="icon2">
+        <h1 class="header-name">Laiqa Azura</h1>
+        <img src="icon3.png" class="side-icon" alt="icon3">
+        <img src="icon4.png" class="side-icon" alt="icon4">
+    </div>
+    <p class="sub-header">Karya Nyata dari Proses Belajar</p>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="profil.html">Profil</a>
+    <a href="video.html">Video</a>
+    <a href="project.html">My Project</a>
+</nav>
+
+<div class="container">
+
+    <div class="profile-photo">
+        <img src="profileweb.jpg" alt="Foto Profil">
+        <p><i>Laiqa Azura Wardhana</i></p>
+    </div>
+
+    <div class="text-card">
+        <h2>Profil Singkat</h2>
+        <div class="card-content">
+            <p>Laiqa Azura Wardhana, 9 An Nasr, SMPIT Al Haraki</p>
+        </div>
+    </div>
+
+    <div class="text-card">
+        <h2>Tentang Saya</h2>
+        <div class="card-content">
+            <p>Halo semuanya! Perkenalkan, nama saya Laiqa Azura Wardhana, biasa dipanggil Laiqa. Saya adalah siswi kelas IX di SMPIT Al Haraki.</p>
+        </div>
+    </div>
+
+    <div class="text-card">
+        <h2>Minat dan Bakat</h2>
+        <div class="card-content">
+            <p>Hal yang paling saya sukai adalah menggambar dan membuat kerajinan, karena kegiatan tersebut membuat saya merasa bahagia. Saya juga memainkan biola dan piano. Mata pelajaran favorit saya adalah Bahasa Inggris, Seni, dan Fisika.</p>
+        </div>
+    </div>
+
+    <div class="text-card">
+        <h2>Cita-cita dan Harapan</h2>
+        <div class="card-content">
+            <p>Cita-cita saya adalah menjadi seorang wirausaha kreatif yang dapat memberikan manfaat bagi banyak orang serta membantu mereka yang membutuhkan.</p>
+        </div>
+    </div>
+
+    <div class="text-card">
+        <h2>Kesan dan Pesan Selama Kelas IX</h2>
+        <div class="card-content">
+            <p>Tahun terakhir saya di SMPIT Al Haraki merupakan waktu yang sangat berharga dan penuh kenangan. Selama tiga tahun ini, saya telah belajar banyak hal, tidak hanya dalam hal akademik tetapi juga tentang hal-hal di luar pelajaran. Saya bersyukur dapat bertemu dengan teman-teman yang baik dan guru-guru luar biasa yang senantiasa membimbing saya. Semoga kebersamaan ini tidak berakhir di sini, dan kita semua tetap dapat menjaga silaturahmi sebagai satu angkatan. Terima kasih atas semua kenangan indah yang telah kita lalui bersama.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Ujian Praktik Terintegrasi | SMPIT Al Haraki | Laiqa Azura @2026</p>
+</footer>
+
+<script>
+    const cardHeaders = document.querySelectorAll('.text-card h2');
+    
+    cardHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const card = header.parentElement;
+            card.classList.toggle('active');
+        });
+    });
+</script>
+
+</body>
+</html>
